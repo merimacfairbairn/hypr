@@ -13,7 +13,7 @@ local workspaceKeys = isMobile and "qwertyuiop" or "1234567890"
 
 local globalAppBinds = {
 	---- Window functions
-	{ key = { "BACKSPACE" }, dispatch = hl.dsp.window.close() },
+	{ key = { "q", "BACKSPACE" }, dispatch = hl.dsp.window.close() },
 	{ key = { "f", "b" }, dispatch = hl.dsp.window.fullscreen({ action = "toggle" }) },
 	{ mod = subMod, key = { "space" }, dispatch = hl.dsp.window.float() },
 
@@ -31,7 +31,7 @@ local globalAppBinds = {
 		end,
 	},
 	{
-		key = { "RETURN" },
+		key = { "t", "RETURN" },
 		dispatch = function()
 			hl.exec_cmd("kitty")
 		end,
