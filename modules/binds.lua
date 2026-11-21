@@ -88,3 +88,28 @@ for key in workspaceKeys:gmatch(".") do
 	hl.bind(mainMod .. key, hl.dsp.focus({ workspace = index }))
 	hl.bind(mainMod .. "SHIFT + " .. key, hl.dsp.window.move({ workspace = index, follow = false }))
 end
+
+-- Touchpad gestures (mobile only)
+if isMobile then
+	local function gesture(fingers, direction, dispatch)
+		hl.gesture({
+			fingers = fingers,
+			direction = direction,
+			action = function()
+				hl.dispatch(dispatch)
+			end,
+		})
+	end
+
+	-- 3 fingers: scroll columns
+	gesture(3, "left", hl.dsp.layout("move -col"))
+	gesture(3, "right", hl.dsp.layout("move +col"))
+
+	-- 4 fingers: non-empty workspaces
+	gesture(4, "left", hl.dsp.focus({ workspace = "e+1" }))
+	gesture(4, "right", hl.dsp.focus({ workspace = "e-1" }))
+
+	-- 4 fingers: scratchpad / fullscreen
+	gesture(4, "down", hl.dsp.workspace.toggle_special("scratch"))
+	gesture(4, "up", hl.dsp.window.fullscreen({ action = "toggle" }))
+end
