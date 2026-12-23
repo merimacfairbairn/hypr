@@ -36,7 +36,7 @@ local globalAppBinds = {
 			hl.exec_cmd("kitty")
 		end,
 	},
-	{ key = { "b", "f" }, dispatch = "firefox" },
+	{ key = { "b", "f" }, dispatch = isMobile and "firefox" or "zen-beta" },
 	{ key = { "s" }, dispatch = "nemo" },
 
 	---- Move windows
