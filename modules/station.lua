@@ -31,6 +31,9 @@ hl.bind(mod .. "right", hl.dsp.layout("move +col"))
 hl.bind(mod .. "up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mod .. "down", hl.dsp.focus({ direction = "down" }))
 
+---- Game mode by hand (nixconf modules/features/game-mode). Steam games switch it on by themselves
+hl.bind(mod .. "g", hl.dsp.exec_cmd("game-mode toggle"))
+
 ---- Screenshots: copy a region, or copy it and keep the file
 hl.bind(mod .. "Print", hl.dsp.exec_cmd("grimblast copy area"))
 hl.bind(
