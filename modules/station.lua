@@ -44,7 +44,7 @@ hl.bind(
 ---- Clipboard history (clipman on Sway): pick with fzf in a small floating terminal
 hl.bind(
 	mod .. "v",
-	hl.dsp.exec_cmd("kitty --class clipboard -e sh -c 'cliphist list | fzf --no-sort | cliphist decode | setsid wl-copy'")
+	hl.dsp.exec_cmd("kitty --class clipboard -e sh -c 'cliphist list | fzf --no-sort | cliphist decode | setsid wl-copy >/dev/null 2>&1'")
 )
 hl.window_rule({
 	name = "clipboard history",
